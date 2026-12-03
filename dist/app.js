@@ -106,7 +106,44 @@ const returnField = document.getElementById("return-field");
 const quoteDialog = document.getElementById("quote-dialog");
 const quoteRoute = document.getElementById("quote-route");
 const quoteDetail = document.getElementById("quote-detail");
-const quoteEmail = document.getElementById("quote-email");
+const quoteContactForm = document.getElementById("quote-contact-form");
+const inquiryForm = document.getElementById("inquiry-form");
+let quoteRequest;
+
+function clearEmailDraft(form) {
+  const draftLink = form.querySelector("[data-email-draft]");
+  draftLink.hidden = true;
+  draftLink.removeAttribute("href");
+}
+
+function openEmailDraft(form, recipient, subject, details) {
+  const { fullName, email, phone, message } = form.elements;
+  fullName.setCustomValidity(fullName.value.trim() ? "" : "Enter your name.");
+  if (message) message.setCustomValidity(message.value.trim() ? "" : "Enter a message.");
+  if (!form.reportValidity()) return;
+
+  const phoneNumber = phone.value.trim();
+  const body = [
+    ...details,
+    "",
+    `Name: ${fullName.value.trim()}`,
+    `Reply email: ${email.value.trim()}`,
+    ...(phoneNumber ? [`Phone: ${phoneNumber}`] : []),
+  ].join("\r\n");
+  const draftLink = form.querySelector("[data-email-draft]");
+  draftLink.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  draftLink.hidden = false;
+  draftLink.click();
+}
+
+for (const form of [quoteContactForm, inquiryForm]) {
+  form.addEventListener("input", (event) => {
+    if (event.target.name === "fullName" || event.target.name === "message") {
+      event.target.setCustomValidity("");
+    }
+    clearEmailDraft(form);
+  });
+}
 
 function updateBookingDates() {
   const today = localDateValue();
@@ -166,31 +203,46 @@ booking.addEventListener("submit", (event) => {
   const outbound = displayDate(depart.value);
   const inbound = isRoundTrip ? displayDate(returnDate.value) : "";
   const route = `${from} to ${to}`;
-  const subject = `Flight quote request: ${route}`;
-  const message = [
-    "Hello Global Travel Wings, I'd like a flight quote for this trip.",
-    "",
-    `Route: ${route}`,
-    `Trip: ${isRoundTrip ? "Round trip" : "One way"}`,
-    `Departure: ${outbound}`,
-    ...(inbound ? [`Return: ${inbound}`] : []),
-    `Travelers: ${passengerLabel}`,
-    `Cabin: ${cabinLabel}`,
-  ].join("\n");
+  quoteRequest = {
+    subject: `Flight quote request: ${route}`,
+    details: [
+      "Hello Global Travel Wings, I'd like a flight quote for this trip.",
+      "",
+      `Route: ${route}`,
+      `Trip: ${isRoundTrip ? "Round trip" : "One way"}`,
+      `Departure: ${outbound}`,
+      ...(inbound ? [`Return: ${inbound}`] : []),
+      `Travelers: ${passengerLabel}`,
+      `Cabin: ${cabinLabel}`,
+    ],
+  };
 
   quoteRoute.textContent = route;
   quoteDetail.textContent = [outbound, inbound, passengerLabel, cabinLabel].filter(Boolean).join(" · ");
-
-  const email = quoteDialog.dataset.email;
-  quoteEmail.hidden = !email;
-  if (email) {
-    quoteEmail.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-  }
-
+  clearEmailDraft(quoteContactForm);
   quoteDialog.showModal();
 });
 
+quoteContactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  openEmailDraft(quoteContactForm, quoteDialog.dataset.email, quoteRequest.subject, quoteRequest.details);
+});
+
 document.getElementById("quote-close").addEventListener("click", () => quoteDialog.close());
+
+inquiryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { subject, message } = inquiryForm.elements;
+  openEmailDraft(inquiryForm, inquiryForm.dataset.email, subject.value, [message.value.trim()]);
+});
+
+for (const link of document.querySelectorAll("[data-inquiry]")) {
+  link.addEventListener("click", () => {
+    inquiryForm.elements.subject.value = link.dataset.inquiry;
+    clearEmailDraft(inquiryForm);
+    requestAnimationFrame(() => inquiryForm.elements.fullName.focus({ preventScroll: true }));
+  });
+}
 
 const tracking = document.getElementById("tracking-form");
 const { flight, flightDate } = tracking.elements;

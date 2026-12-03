@@ -32,8 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="Global Travel Wings home">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
-        <span>Global Travel <strong>Wings</strong></span>
+        <img src="assets/legacy-logo.webp" alt="Global Travel Wings" width="480" height="320">
       </a>
       <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -195,13 +194,13 @@
             <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-passport"/></svg></span>
             <h3>Visa assistance</h3>
             <p>Ask for help preparing for the visa application process before you travel.</p>
-            <a href="mailto:lovezazzy4real@gmail.com?subject=Visa%20assistance">Ask about visas</a>
+            <a href="#inquiry-form" data-inquiry="Visa assistance">Ask about visas</a>
           </article>
           <article class="service">
             <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
             <h3>Travel packages</h3>
             <p>Tell us where you want to go and ask about travel packages for your trip.</p>
-            <a href="mailto:lovezazzy4real@gmail.com?subject=Travel%20package%20inquiry">Ask about packages</a>
+            <a href="#inquiry-form" data-inquiry="Travel packages">Ask about packages</a>
           </article>
         </div>
       </div>
@@ -209,14 +208,51 @@
 
     <section class="container contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="contact-panel">
-        <div>
-          <h2 id="contact-heading">Talk to our <em>travel team.</em></h2>
-          <p>Get help with a new booking or a trip you already have planned.</p>
+        <div class="contact-copy">
+          <h2 id="contact-heading">Get in <em>touch.</em></h2>
+          <p>Ask our travel team about a flight, visa assistance, or a travel package.</p>
+          <a class="button button-inverse" href="tel:678890199"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 678 890 199</a>
         </div>
-        <div class="contact-actions">
-          <a class="button button-primary" href="tel:678890199"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 678 890 199</a>
-          <a class="button button-inverse" href="mailto:lovezazzy4real@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email us</a>
-        </div>
+        <form class="inquiry-form email-form" id="inquiry-form" action="mailto:lovezazzy4real@gmail.com" method="get" data-email="lovezazzy4real@gmail.com" aria-labelledby="inquiry-heading">
+          <h3 id="inquiry-heading">Email our travel team</h3>
+          <div class="email-fields">
+            <label class="email-field">
+              <span>Full name</span>
+              <input name="fullName" autocomplete="name" maxlength="100" required>
+            </label>
+            <label class="email-field">
+              <span>Reply email</span>
+              <input name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label class="email-field">
+              <span>Phone <span class="optional-label">(optional)</span></span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="40">
+            </label>
+            <label class="email-field">
+              <span>Topic</span>
+              <span class="email-select">
+                <select name="subject" required>
+                  <option value="">Choose a topic</option>
+                  <option>Flight booking</option>
+                  <option>Visa assistance</option>
+                  <option>Travel packages</option>
+                  <option>General inquiry</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </label>
+            <label class="email-field email-field-wide">
+              <span>Message</span>
+              <textarea name="message" rows="3" maxlength="1200" required></textarea>
+            </label>
+          </div>
+          <p class="form-note">Review and send your message in your email app.</p>
+          <div class="email-actions">
+            <button class="button button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open email draft</button>
+            <a class="draft-link" data-email-draft hidden>Reopen draft</a>
+          </div>
+          <noscript><p class="form-note"><a href="mailto:lovezazzy4real@gmail.com">Email our team directly</a>.</p></noscript>
+        </form>
       </div>
     </section>
   </main>
@@ -248,10 +284,27 @@
       <h2 id="quote-heading">Your flight quote</h2>
       <p id="quote-route"></p>
       <p id="quote-detail"></p>
-      <p>Send your itinerary to our team in your email app.</p>
-      <div class="quote-actions">
-        <a id="quote-email" class="button button-primary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open email draft</a>
-      </div>
+      <form class="quote-contact-form email-form" id="quote-contact-form" action="mailto:lovezazzy4real@gmail.com" method="get" aria-label="Contact details for your quote">
+        <div class="email-fields">
+          <label class="email-field">
+            <span>Full name</span>
+            <input name="fullName" autocomplete="name" maxlength="100" required>
+          </label>
+          <label class="email-field">
+            <span>Reply email</span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="email-field email-field-wide">
+            <span>Phone <span class="optional-label">(optional)</span></span>
+            <input name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </label>
+        </div>
+        <p class="form-note">Your itinerary and contact details will be included in your email draft.</p>
+        <div class="email-actions">
+          <button class="button button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open email draft</button>
+          <a class="draft-link" data-email-draft hidden>Reopen draft</a>
+        </div>
+      </form>
     </div>
   </dialog>
 </body>

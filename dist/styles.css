@@ -56,11 +56,9 @@ section[id], #main { scroll-margin-top: 1.5rem; }
 .skip-link:focus { transform: none; }
 
 .site-header { background: var(--paper); position: relative; z-index: 2; }
-.header-inner { min-height: 4.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1.75rem; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; white-space: nowrap; font-size: 1.16rem; font-weight: 800; letter-spacing: -.055em; }
-.brand strong { color: var(--purple); }
-.brand-mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .65rem; background: var(--ink); color: var(--gold); }
-.brand-mark .icon { width: 1.36rem; height: 1.36rem; }
+.header-inner { min-height: 5.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.75rem; }
+.brand { display: block; flex: none; border-radius: .35rem; }
+.brand img { width: 7.25rem; height: auto; }
 .main-nav, .footer-main nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.65rem); }
 .main-nav a, .footer-main nav a, .footer-contact a {
   text-decoration: none;
@@ -274,21 +272,49 @@ h2 em { color: var(--purple); }
 
 .contact-section { padding-bottom: clamp(3rem, 6vw, 5.4rem); }
 .contact-panel {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
-  justify-content: space-between;
-  position: relative;
-  gap: 1.3rem 2rem;
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
   padding: clamp(1.5rem, 5vw, 3rem);
-  overflow: hidden;
   border-radius: .95rem;
   background: radial-gradient(ellipse at 88% 25%, #49335b 0, #251b37 42%, #20172f 80%);
   color: var(--white);
 }
 .contact-panel h2 { font-size: clamp(2rem, 4.5vw, 3.65rem); }
 .contact-panel h2 em { color: #ffd58a; }
-.contact-panel p { max-width: 26rem; margin-top: .55rem; color: #e3d9eb; }
-.contact-actions, .quote-actions { display: flex; flex-wrap: wrap; gap: .65rem; flex: none; }
+.contact-copy p { max-width: 23rem; margin-top: .65rem; color: #e3d9eb; }
+.contact-copy .button { margin-top: 1.25rem; }
+
+.inquiry-form {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-radius: .75rem;
+  background: var(--white);
+  color: var(--ink);
+  scroll-margin-top: 1.5rem;
+}
+.inquiry-form h3 { margin-bottom: .85rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
+.email-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem .75rem; }
+.email-field { display: grid; min-width: 0; gap: .25rem; font-size: .875rem; font-weight: 750; }
+.email-field-wide { grid-column: 1 / -1; }
+.optional-label { color: var(--muted); font-weight: 400; }
+.email-field input, .email-field select, .email-field textarea {
+  width: 100%;
+  min-height: 2.55rem;
+  min-width: 0;
+  padding: .45rem .6rem;
+  border: 1px solid #dbd3dc;
+  border-radius: .45rem;
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.email-field textarea { resize: vertical; }
+.email-select { position: relative; }
+.email-select select { appearance: none; padding-right: 1.9rem; cursor: pointer; }
+.email-select .icon { position: absolute; top: 50%; right: .65rem; transform: translateY(-50%); width: .9rem; height: .9rem; pointer-events: none; }
+.email-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; margin-top: .75rem; }
+.draft-link { color: var(--purple); font-size: .875rem; font-weight: 750; text-underline-offset: .22em; }
 
 .site-footer { background: #f3eee8; border-top: 1px solid #eae2db; }
 .footer-main { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 2rem; padding-block: 1rem; }
@@ -305,7 +331,8 @@ h2 em { color: var(--purple); }
 .quote-inner h2 { margin: .85rem 0 .6rem; font-size: clamp(1.85rem, 5vw, 2.4rem); }
 .quote-inner p { margin-top: .35rem; color: var(--muted); }
 #quote-route { color: var(--ink); font-weight: 800; overflow-wrap: anywhere; }
-.quote-actions { margin-top: 1.05rem; }
+.quote-contact-form { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.quote-contact-form .form-note { margin-top: .75rem; }
 
 @media (max-width: 59rem) {
   .container { width: calc(100% - 3rem); }
@@ -313,12 +340,12 @@ h2 em { color: var(--purple); }
   .main-nav { gap: 1.1rem; }
   .booking-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .booking-row .form-action { grid-column: 1 / -1; justify-self: start; min-height: 2.85rem; }
-  .contact-actions { flex: initial; justify-content: flex-end; }
 }
 
 @media (max-width: 45rem) {
   .container { width: calc(100% - 2rem); }
-  .header-inner { min-height: 4.15rem; }
+  .header-inner { min-height: 4.45rem; }
+  .brand img { width: 6.25rem; }
   .menu-toggle { display: grid; width: 2.5rem; height: 2.5rem; }
   .header-contact, .main-nav { display: none; }
   .main-nav.is-open {
@@ -357,8 +384,7 @@ h2 em { color: var(--purple); }
   .destination-icon { width: 1.8rem; height: 1.8rem; }
   .destination-icon .icon { width: .95rem; height: .95rem; }
   .service-grid { grid-template-columns: 1fr; gap: .75rem; }
-  .contact-panel { align-items: flex-start; flex-direction: column; }
-  .contact-actions { justify-content: flex-start; }
+  .contact-panel { grid-template-columns: 1fr; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1rem; }
   .footer-main nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
   .footer-contact { overflow-wrap: anywhere; }
@@ -368,12 +394,14 @@ h2 em { color: var(--purple); }
   .destination-grid { grid-template-columns: 1fr; }
   .destination-card { aspect-ratio: 1.75; }
   .footer-main { grid-template-columns: minmax(6.75rem, .75fr) minmax(0, 1.25fr); }
+  .inquiry-form .email-fields { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 24rem) {
   .container { width: calc(100% - 1.5rem); }
   .tracking-row { grid-template-columns: 1fr; }
   .tracking-result { align-items: flex-start; flex-direction: column; }
+  .quote-contact-form .email-fields { grid-template-columns: 1fr; }
   .footer-main { grid-template-columns: 1fr; }
   .footer-main nav { grid-row: 3; }
 }
